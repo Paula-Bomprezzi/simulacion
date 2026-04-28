@@ -1,0 +1,188 @@
+{UTF-8}
+Concentracion Pesticida=IF THEN ELSE ( MODULO ( Time , 2 )  , 0.2 , 0.23 )
+	~	1/Month
+	~		|
+
+Crecimiento Poblacional=Poblacion Abejas*(Tasa Natalidad-Efecto Pesticida)
+	~	Abejas/Month
+	~		|
+
+Efecto Pesticida=Concentracion Pesticida*Porcentaje Concentracion
+	~	1/Month
+	~		|
+
+Efecto Sobre Mortalidad = WITH LOOKUP (Poblacion Abejas/NroMaxAbejas,
+		([(0,0)-(10,10)],(0,0.1), (0.5,0.3), (1,0.6), (1.5,0.8), (2,1)))
+	~	1
+	~		|
+
+Eficiencia Recoleccion=Energia Metabolica Destinada A Recoleccion
+	~	Flores/(Abejas*Month)
+	~		|
+
+Energia Metabolica Destinada A Recoleccion=RANDOM UNIFORM(0.7, 0.8, 0.7)
+	~	Flores/(Abejas*Month)
+	~		|
+
+Extraccion=MIN ( Poblacion Abejas*Energia Metabolica Destinada A Recoleccion , Recursos Florales\
+		/TIME STEP)
+	~	Flores/Month
+	~		|
+
+NroMaxAbejas=500
+	~	Abejas
+	~		|
+
+Perdida=Poblacion Abejas*Efecto Sobre Mortalidad*Porcentaje Mortalidad
+	~	Abejas/Month
+	~		|
+
+Poblacion Abejas= INTEG (Crecimiento Poblacional-Perdida,
+		100)
+	~	Abejas
+	~		|
+
+Porcentaje Concentracion=0.05
+	~	1
+	~		|
+
+Porcentaje Eficiencia Recoleccion=0.0002
+	~	Abejas/(Flores*Flores)
+	~		|
+
+Porcentaje Mortalidad=0.2
+	~	1/Month
+	~		|
+
+Recursos Florales= INTEG (Regeneracion-Extraccion,
+		500)
+	~	Flores
+	~		|
+
+Regeneracion=IF THEN ELSE ( Time<=40 , 95 , IF THEN ELSE ( Time<=80 , 97 , 100))
+	~	Flores/Month
+	~		|
+
+Tasa Natalidad=Eficiencia Recoleccion*Porcentaje Eficiencia Recoleccion*Recursos Florales
+	~	1/Month
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 120
+	~	Month
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Month
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	Month [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Month [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$-1--1--1,0,|12||-1--1--1|-1--1--1|-1--1--1|-1--1--1|-1--1--1|96,96,100,2
+10,1,Poblacion Abejas,1001,247,63,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,2,Recursos Florales,1206,613,65,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,3,48,541,241,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,4,6,3,100,0,0,22,0,192,0,-1--1--1,,1|(644,241)|
+1,5,6,1,4,0,0,22,0,192,0,-1--1--1,,1|(844,241)|
+11,6,0,744,241,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,7,Crecimiento Poblacional,744,275,47,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,8,48,1322,247,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,9,11,1,100,0,0,22,0,192,0,-1--1--1,,1|(1123,247)|
+1,10,11,8,4,0,0,22,0,192,0,-1--1--1,,1|(1253,247)|
+11,11,0,1188,247,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,12,Perdida,1188,281,46,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,13,1,7,1,0,0,0,0,192,0,-1--1--1,,1|(869,294)|
+1,14,1,12,1,0,0,0,0,192,0,-1--1--1,,1|(1095,295)|
+12,15,48,871,622,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,16,18,15,100,0,0,22,0,192,0,-1--1--1,,1|(936,622)|
+1,17,18,2,4,0,0,22,0,192,0,-1--1--1,,1|(1072,622)|
+11,18,0,997,622,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,19,Regeneracion,997,656,52,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,20,48,1588,613,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,21,23,2,100,0,0,22,0,192,0,-1--1--1,,1|(1355,613)|
+1,22,23,20,4,0,0,22,0,192,0,-1--1--1,,1|(1514,613)|
+11,23,0,1445,613,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,24,Extraccion,1445,647,46,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,25,2,24,1,0,0,0,0,192,0,-1--1--1,,1|(1320,664)|
+1,26,1,24,1,0,0,0,0,192,0,-1--1--1,,1|(1199,454)|
+10,27,Efecto Sobre Mortalidad,1474,259,48,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,28,NroMaxAbejas,1701,367,55,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,29,Porcentaje Mortalidad,1382,389,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,30,29,12,1,0,0,0,0,192,0,-1--1--1,,1|(1279,356)|
+1,31,27,12,1,0,0,0,0,192,0,-1--1--1,,1|(1341,282)|
+1,32,1,27,1,0,0,0,0,192,0,-1--1--1,,1|(1259,184)|
+1,33,28,27,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,34,Tasa Natalidad,797,405,57,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,35,Efecto Pesticida,514,391,59,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,36,Concentracion Pesticida,374,290,55,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,37,Porcentaje Concentracion,357,476,55,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,38,Porcentaje Eficiencia Recoleccion,578,542,76,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,39,Eficiencia Recoleccion,763,555,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,40,Energia Metabolica Destinada A Recoleccion,1034,410,71,36,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,41,Time,421,665,31,16,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,42,34,7,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,43,35,7,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,44,36,35,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,45,37,35,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,46,38,34,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,47,39,34,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,48,40,39,1,0,0,0,0,192,0,-1--1--1,,1|(901,488)|
+1,49,2,34,1,0,0,0,0,192,0,-1--1--1,,1|(991,521)|
+1,50,41,36,1,0,0,0,0,192,0,-1--1--1,,1|(255,455)|
+1,51,41,19,1,0,0,0,0,192,0,-1--1--1,,1|(688,690)|
+1,52,40,24,1,0,0,0,0,192,0,-1--1--1,,1|(1227,536)|
+10,53,TIME STEP,1460,748,49,16,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,54,53,24,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+///---\\\
+:L<%^E!@
+1:current.vdfx
+4:Time
+5:Regeneracion
+9:current
+19:100,0
+24:0
+25:120
+26:120
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Vensim Sans|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1
