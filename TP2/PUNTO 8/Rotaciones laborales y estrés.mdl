@@ -1,0 +1,187 @@
+{UTF-8}
+Egresos  = A FUNCTION OF( Impacto del estrés en el egreso,Personal,Porcentaje De rotación por egreso\
+		)
+	~	
+	~		|
+
+Energía destinada a la regulación emocional  = A FUNCTION OF( energía destinada a tareas laborales\
+		,Unidad de Energía)
+	~	
+	~		|
+
+energía destinada a tareas laborales=A FUNCTION OF(energía destinada a tareas laborales\
+		,Time) ~~|
+energía destinada a tareas laborales=
+	~	
+	~		|
+
+Estrés  = A FUNCTION OF( Producción de estrés,Reducción de estrés)
+	~	
+	~		|
+
+Estrés máximo  = A FUNCTION OF( )
+	~	
+	~		|
+
+Impacto del estrés en el egreso  = A FUNCTION OF( Estrés,Estrés máximo) ~~|
+Impacto del estrés en el egreso([(0,0)-(10,10)],(0,0.1), (0.3,0.25), (0.5,0.5), (0.7\
+		,0.7), (1,1), (2,1.3))
+	~	
+	~		|
+
+Índice de exigencia  = A FUNCTION OF( )
+	~	
+	~		|
+
+Personal  = A FUNCTION OF( Egresos,Renovaciones)
+	~	
+	~		|
+
+Porcentaje Competitividad del entorno laboral  = A FUNCTION OF( )
+	~	
+	~		|
+
+Porcentaje de competitividad Laboral=A FUNCTION OF(Porcentaje de competitividad Laboral\
+		,energía destinada a tareas laborales,Índice de exigencia) ~~|
+Porcentaje de competitividad Laboral=0.6
+	~	
+	~		|
+
+porcentaje de rotación de ingreso=0.8
+	~	
+	~		|
+
+Porcentaje De rotación por egreso=0.1
+	~	
+	~		|
+
+Porcentaje reducción de estrés  = A FUNCTION OF( )
+	~	
+	~		|
+
+Producción de estrés  = A FUNCTION OF( Energía destinada a la regulación emocional\
+		,Personal)
+	~	
+	~		|
+
+Reducción de estrés  = A FUNCTION OF( Estrés,Porcentaje reducción de estrés)
+	~	
+	~		|
+
+Renovaciones  = A FUNCTION OF( porcentaje de rotación de ingreso,Tasa de Contratación\
+		)
+	~	
+	~		|
+
+Tasa de Contratación  = A FUNCTION OF( Porcentaje Competitividad del entorno laboral\
+		,Porcentaje de competitividad Laboral)
+	~	
+	~		|
+
+Unidad de Energía  = A FUNCTION OF( )
+	~	
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 250
+	~	Month
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Month
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	Month [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Month [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$-1--1--1,0,|12||-1--1--1|-1--1--1|-1--1--1|-1--1--1|-1--1--1|96,96,75,2
+10,1,Personal,978,410,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,2,Egresos,1293,374,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,3,2,1,1,0,45,0,0,192,0,-1--1--1,,1|(1152,407)|
+10,4,Renovaciones,866,499,52,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,5,4,1,1,0,43,0,0,192,0,-1--1--1,,1|(899,452)|
+10,6,porcentaje de rotación de ingreso,698,529,71,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,7,Tasa de Contratación,803,604,49,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,8,7,4,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,9,6,4,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+10,10,Porcentaje Competitividad del entorno laboral,654,728,70,36,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,11,Porcentaje de competitividad Laboral,849,729,56,36,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,12,10,7,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,13,11,7,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+10,14,energía destinada a tareas laborales,1009,819,73,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,15,14,11,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+10,16,Índice de exigencia,747,848,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,17,16,11,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+10,18,Porcentaje De rotación por egreso,1316,270,72,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,19,Impacto del estrés en el egreso,1475,428,74,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,20,1,2,1,0,43,0,0,192,0,-1--1--1,,1|(1139,363)|
+1,21,18,2,1,0,43,0,0,192,0,-1--1--1,,1|(1312,318)|
+1,22,19,2,1,0,43,0,0,192,0,-1--1--1,,1|(1388,394)|
+10,23,Estrés,1606,551,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,24,Producción de estrés,1594,663,54,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,25,Energía destinada a la regulación emocional,1462,800,73,36,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,26,1,24,1,0,43,0,0,192,0,-1--1--1,,1|(1179,573)|
+1,27,25,24,1,0,43,0,0,192,0,-1--1--1,,1|(1552,739)|
+1,28,24,23,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+10,29,Unidad de Energía,1468,925,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,30,29,25,1,0,43,0,0,192,0,-1--1--1,,1|(1500,867)|
+1,31,14,25,1,0,45,0,0,192,0,-1--1--1,,1|(1344,854)|
+10,32,Porcentaje reducción de estrés,1936,569,77,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,33,Reducción de estrés,1770,561,52,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,34,32,33,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,35,23,19,1,0,43,0,0,192,0,-1--1--1,,1|(1574,488)|
+10,36,Estrés máximo,1640,337,55,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,37,36,19,1,0,45,0,0,192,0,-1--1--1,,1|(1547,373)|
+10,38,Time,990,906,31,16,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,39,38,14,1,0,43,0,0,192,0,-1--1--1,,1|(991,864)|
+1,40,33,23,1,0,45,0,0,192,0,-1--1--1,,1|(1678,574)|
+1,41,23,33,1,0,43,0,0,192,0,-1--1--1,,1|(1679,530)|
+///---\\\
+:L<%^E!@
+5:energía destinada a tareas laborales
+19:75,0
+24:0
+25:0
+26:0
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Vensim Sans|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

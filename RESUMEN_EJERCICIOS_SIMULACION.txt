@@ -1,0 +1,347 @@
+================================================================================
+  RESUMEN DE EJERCICIOS DE SIMULACIÓN (Vensim + AnyLogic)
+  Proyecto: simulacion — Generado para estudio y búsqueda rápida
+================================================================================
+
+LEYENDA RÁPIDA
+--------------
+  [LOOKUP]     = tabla lookup / WITH LOOKUP (Vensim)
+  [ESPECIAL]   = otra función no lineal o estocástica (ver lista al final)
+  Unidades:    tal como figuran en los archivos .mdl / .alp
+
+
+================================================================================
+ÍNDICE: ¿DÓNDE PRACTICAR QUÉ?
+================================================================================
+
+TABLAS LOOKUP (WITH LOOKUP)
+  - TP2/PUNTO 5/punto 5 tp 2 diagrama de SIMULACIÓN.mdl  → FAMU (población / capacidad)
+  - TP2/PUNTO 7/Ej7b.mdl  → Efecto Sobre Mortalidad (densidad de abejas)
+
+PULSE TRAIN (tren de pulsos)
+  - TP2/PUNTO 6/Ej6b.mdl  → IngresoBotellas
+
+RANDOM_UNIFORM
+  - TP2/PUNTO 7/Ej7b.mdl  → Energía metabólica / eficiencia de recolección
+
+IF THEN ELSE
+  - TP2/PUNTO 7/Ej7b.mdl  → Concentración Pesticida (oscilación), Regeneración (por tramos de tiempo)
+
+MODULO
+  - TP2/PUNTO 7/Ej7b.mdl  → Concentración Pesticida (paridad u oscilación con el tiempo)
+
+MIN
+  - TP2/PUNTO 7/Ej7b.mdl  → Extracción (tope de recolección)
+
+INTEG (acumulados / stocks)
+  - Casi todos los .mdl de flujo; listados en cada sección
+
+AnyLogic — funciones / construcciones útiles
+  - triangular(…)     → AVANZADO: timeout CompraEfectica (ver ruta abajo)
+  - randomTrue(…)     → BÁSICO: guard en transición boca a boca
+  - sendToRandom(…)  → BÁSICO: difusión de mensaje "Compra"
+  - Tasa en transiciones (rate) con unidades PER_DAY, DAY, MONTH
+
+
+================================================================================
+PARTE A — VENSIM (SISTEMAS DINÁMICOS) — TP2
+================================================================================
+
+--------------------------------------------------------------------------------
+A.1  TP2/PUNTO 1/untitled.mdl (y untitled.2mdl)
+--------------------------------------------------------------------------------
+  Qué es:     Plantilla de diagrama de influencias (variables A…Z) sin fórmulas
+              numéricas explícitas.
+  Bucle:      Cadenas de dependencia; hay dependencia mutua vía E y G (revisar
+              esquema en Vensim).
+  Parámetros de simulación:
+    INITIAL TIME = 0        [Month]
+    FINAL TIME   = 100      [Month]
+    TIME STEP    = 1        [Month]
+    SAVEPER      = TIME STEP
+  [LOOKUP]     No
+  [ESPECIAL]   No (solo estructura causal genérica)
+
+--------------------------------------------------------------------------------
+A.2  TP2/PUNTO 2/pUNTO 2 TP 2.mdl  y  punto 2 tp 2 diagrama de nivel.mdl
+--------------------------------------------------------------------------------
+  Qué es:     Crecimiento de población con nacimientos y muertes.
+  Stock (versión con INTEG):
+    poblac = INTEG(nac - muert, 500000)     [personas]  (condición inicial)
+  Flujos:
+    nac   = poblac * tasa nac              [personas/año]
+    muert = poblac * tasa muert            [personas/año]
+  Parámetros:
+    tasa nac   = 0.02    [1/año]
+    tasa muert = 0.005  [1/año]
+  Simulación:
+    INITIAL TIME = 2026   [Year]
+    FINAL TIME   = 2126   [Year]
+    TIME STEP    = 1      [Year]
+  Nota:        En pUNTO 2 TP 2.mdl hay una vista con nombres Poblacion/nacimiento
+              y tasas 0,02 y 0,005; coherente en magnitud con el modelo de stock.
+  [LOOKUP]     No
+  [ESPECIAL]   INTEG (integración de stock)
+
+--------------------------------------------------------------------------------
+A.3  TP2/PUNTO 3/diagrama causal punto 3 tp 2.mdl
+--------------------------------------------------------------------------------
+  Qué es:     Diagrama CAUSAL (influencias) del sistema de tres depósitos p1-p2-p3
+              y abastecimiento/retroalimentación.
+  Parámetros de experimento:
+    INITIAL TIME = 0    [Minute]
+    FINAL TIME   = 100  [Minute]
+    TIME STEP    = 1    [Minute]
+  En el esquema: abastacimiento = 25 (en variable cualitativa; unidades de
+                stock en el modelo de simulación detallado son litros).
+  [LOOKUP]     No
+  [ESPECIAL]   No (causal, no SFD completo con INTEG en este archivo)
+
+--------------------------------------------------------------------------------
+A.4  TP2/PUNTO 3/digrama de simulacion p3 tp2.mdl
+--------------------------------------------------------------------------------
+  Qué es:     Tres acumulados de líquido en serie con fuente fija y salida.
+  Stocks (líquido):
+    p1  [L]   INTEG(flujo a p1 - flujo a p2, 15)     CI p1 = 15 L
+    p2  [L]   INTEG(flujo a p2 - flujo a p3, 0)      CI = 0 L
+    p3  [L]   INTEG(flujo a p3 - flujo a exterior, 0) CI = 0 L
+  Constante:
+    abastecimiento = 25   [L]
+  Ayuda:
+    diferencia = abastecimiento - p3   [L]
+  Flujos:
+    flujo a p1        = diferencia * tasa 0     [L/min]
+    flujo a p2        = tasa 1 * p1            [L/min]
+    flujo a p3        = tasa 2 * p2            [L/min]
+    flujo a exterior  = tasa 3 * p3            [L/min]
+  Parámetros (ctes de “primera orden” 1/min):
+    tasa 0 = 0.1   [1/min]
+    tasa 1 = 0.25  [1/min]
+    tasa 2 = 0.3   [1/min]
+    tasa 3 = 0.1   [1/min]
+  Simulación:
+    INITIAL TIME = 0    [Minute]
+    FINAL TIME   = 100  [Minute]
+    TIME STEP    = 1    [Minute]
+  Bucle:       p3 reduce la diferencia (prensa hacia p1) → retroalimentación
+               respecto a la tasa de llenado de p1.
+  [LOOKUP]     No
+  [ESPECIAL]   INTEG
+
+--------------------------------------------------------------------------------
+A.5  TP2/PUNTO 4/DIAGRAMA DE INFLUENCIAS EJ 4.mdl
+--------------------------------------------------------------------------------
+  Qué es:     Causal: mercado, clientes, concentración, contacto, boca a boca.
+  Dato fijo en archivo:
+    Contacto con clientes = 20  (anotado como “Clientes Contactados”)
+  Efectividad, Sociabilidad: nodo exógeno (sin valor numérico asignado en
+    fragmento leído).
+  Simulación (ejes temporales):
+    INITIAL TIME = 0    [Month]
+    FINAL TIME   = 100  [Month]
+    TIME STEP    = 1    [Month]
+  [LOOKUP]     No
+  [ESPECIAL]   No
+
+--------------------------------------------------------------------------------
+A.6  TP2/PUNTO 4/Diagrama de comportamiento ej 4 tp2.mdl
+--------------------------------------------------------------------------------
+  Qué es:     Mismo fenómeno (boca a boca) en stock-flujo.
+  Stocks:
+    Clientes del Neg  = INTEG(Demanda Boc a Boc, 500)      [Personas]  CI=500
+    Clientes Pot      = INTEG(-Demanda Boc a Boc, 5000)      [Personas]  CI=5000
+  Auxiliares:
+    Mercado Total  = Clientes del Neg + Clientes Pot   [Personas]
+    Concentración Clientes pot = Clientes Pot / Mercado Total   (unidad: 1)
+    "sociab." = 20  [1]
+    Contacto Clientes = Clientes del Neg * "sociab."   [Personas]
+    "Contacto cliente no client." = Concentración * Contacto Clientes  [Personas]
+    Demanda Boc a Boc = "Contacto..." * efect  [Personas/meses]
+    efect = 0.01  [1]
+  Simulación:
+    INITIAL TIME = 0    [Month]
+    FINAL TIME   = 100  [Month]
+    TIME STEP    = 1    [Month]
+  [LOOKUP]     No
+  [ESPECIAL]   INTEG; división para fracción de mercado
+
+--------------------------------------------------------------------------------
+A.7  TP2/PUNTO 5/punto 5 tp 2 diagrama de SIMULACIÓN.mdl
+--------------------------------------------------------------------------------
+  Qué es:     Población con tasas y corrección de mortalidad por carga
+              (lookup según población relativa a un máximo).
+  Stock:
+    poblac = INTEG(nac - muert, 500000)  [personas]  CI = 500 000
+  [LOOKUP]  SÍ
+    FAMU = WITH LOOKUP( poblac / Nro max , [(0,0.9), (1,1), (2,5), (3,10), (4,16), ...] )
+    Entrada X:  poblac / Nro max  (adimensional, personas/personas)
+    Salida Y:   factor adimensional que escala la mortalidad
+  Constante:
+    Nro max = 1e+06  [personas]
+  Flujos:
+    nac   = poblac * tasa nac         [personas/año]
+    muert = poblac * tasa muert * FAMU  [personas/año]  (FAMU adimensional)
+  Parámetros:
+    tasa nac   = 0.02   [1/año]
+    tasa muert = 0.005  [1/año]
+  Simulación:
+    INITIAL TIME = 2026  [Year]
+    FINAL TIME   = 2126  [Year]
+    TIME STEP    = 1     [Year]
+  [ESPECIAL]   INTEG; **WITH LOOKUP** (practicar tablas no lineales)
+
+--------------------------------------------------------------------------------
+A.8  TP2/PUNTO 6/Ej6b.mdl
+--------------------------------------------------------------------------------
+  Qué es:     Inventario de botellas con ingresos discretos y salidas
+              proporcionales al stock.
+  Stock:
+    Botellas = INTEG(IngresoBotellas - DescarteBotellas - VentaBotellas, 0)  [Botella]
+  Flujos (todos en Botellas / Day a menos que se indique):
+    IngresoBotellas  = (500 / TIME_STEP) * PULSE TRAIN(0, TIME_STEP, 10, 120)  [Botellas/Day]
+    VentaBotellas    = Botellas * TasaVenta
+    DescarteBotellas = Botellas * TasaDescarte
+  Parámetros:
+    TasaVenta    = 0.15   [1/Day]   (tasa de venta proporcional al stock)
+    TasaDescarte = 0.02  [1/Day]  (tasa de descarte proporcional al stock)
+  Simulación:
+    INITIAL TIME = 0   [Day]
+    FINAL TIME   = 120 [Day]
+    TIME STEP    = 1   [Day]
+  [LOOKUP]     No
+  [ESPECIAL]  **PULSE TRAIN**; INTEG; referencia a TIME_STEP dentro del flujo
+               (vinculación al paso de simulación)
+
+--------------------------------------------------------------------------------
+A.9  TP2/PUNTO 7/Ej7b.mdl
+--------------------------------------------------------------------------------
+  Qué es:     Población de abejas + recurso floral + pesticida + no linealidad
+              y ruido.
+  Stocks:
+    Poblacion Abejas  = INTEG(Crecimiento Poblacional - Perdida, 100)   [Abejas]  CI=100
+    Recursos Florales  = INTEG(Regeneracion - Extraccion, 500)   [Flores]  CI=500
+
+  [LOOKUP]  SÍ
+    Efecto Sobre Mortalidad = WITH LOOKUP( Poblacion Abejas / NroMaxAbejas ,
+                puntos: (0,0.1), (0.5,0.3), (1,0.6), (1.5,0.8), (2,1) , ... )
+    Entrada: ratio adimensional (abejas / abejas)
+    Salida:  adimensional (factor 0 a 1 para escalar la mortalidad)
+  NroMaxAbejas = 500  [Abejas]
+
+  Pesticida y tiempo (oscilación / tramos):
+    Concentración Pesticida = IF THEN ELSE( MODULO(Time,2), 0.2, 0.23 )  [1/Month]
+    Regeneracion = tramos:  Time <= 40 → 95;  Time <= 80 → 97;  sino 100  [Flores/Month]
+  Efecto Pesticida = Concentración Pesticida * Porcentaje Concentracion  [1/Month]
+    Porcentaje Concentracion = 0.05  [1]
+
+  Natalidad (parte estructurada, parte aleatoria):
+    Energía/eficiencia = RANDOM_UNIFORM(0.7, 0.8, 0.7)  (unidad en .mdl: Flores/(Abejas*Month) )
+    Tasa Natalidad = Eficiencia Recoleccion * Porcentaje Eficiencia * Recursos Florales  [1/Month]
+    Porcentaje Eficiencia Recoleccion = 0.0002  (unidad anotada en .mdl: revisar coherencia)
+
+  Crecimiento y pérdida (abejas/mes):
+    Crecimiento Poblacional = Poblacion Abejas * (Tasa Natalidad - Efecto Pesticida)  [Abejas/Month]
+    Perdida = Poblacion Abejas * Efecto Sobre Mortalidad * Porcentaje Mortalidad  [Abejas/Month]
+    Porcentaje Mortalidad = 0.2  [1/Month]
+  Flores (extracción):
+    Extraccion = MIN( Poblacion*Energia... , Recursos_Florales/TIME_STEP )  [Flores/Month]
+
+  Simulación:
+    INITIAL TIME = 0    [Month]
+    FINAL TIME   = 120  [Month]
+    TIME STEP    = 1    [Month]
+  [ESPECIAL]  **WITH LOOKUP**; **RANDOM_UNIFORM**; **IF THEN ELSE**; **MODULO**;
+              **MIN**; INTEG; división Recursos_Florales/TIME_STEP (acoplo al paso)
+
+================================================================================
+PARTE B — ANYLOGIC (AGENTES) — TP3
+  Unidad de modelo: Day  (en todos los .alp revisados, salvo anotación explícita)
+  Espacio común:   ~500x500, red con links entre agentes (ver cada proyecto)
+================================================================================
+
+--------------------------------------------------------------------------------
+B.1  TP3/Ejercicio 0/Ejercicio 0 publicidad.alp
+--------------------------------------------------------------------------------
+  Tema:        Intro: publicidad convierte potencial en usuario a **tasa**.
+  Población:  5000  agentes [Consumidor]  (número de réplicas, sin unidad)
+  Parámetro agente:
+    Efectividad  = 0.01  [adimensional en editor; transición con Rate PER_DAY]
+  Statechart:  UsuarioPotencial →(EfectoPublicidad, tasa = Efectividad [1/día])→ Usuario
+               Timeout 1  [Day]
+  [LOOKUP]     No
+  [ESPECIAL]  Transición por tasa (rate) en unidad del modelo día
+
+--------------------------------------------------------------------------------
+B.2  TP3/.../Ejercicio 2 publicidad  BÁSICO tp3.alp  (y Ejercicio 2 publicidad tp3.alp)
+--------------------------------------------------------------------------------
+  Tema:        Publicidad + boca a boca + retorno a potencial.
+  Población:  5000  agentes
+  Parámetros en Consumidor (valores y unidades según .alp):
+    Efectividad     = 0.01  [número puro; usado como tasa 1/día en transición publicidad]
+    TiempoDescarte  = 6     [Month]  (timeout vuelve Usuario → Potencial)
+    TasaContacto    = 1     [PER_DAY]  (tasa de contacto / envío de mensaje)
+    procentajeAcepta = 0.01 [en XML como RATE PER_DAY; lógicamente usada con randomTrue
+                          para prob. de aceptar mensaje "Compra" — coherente con 0-1 a nivel conceptual]
+  Statechart (resumen):
+    - EfectoPublicidad:  Potencial → Usuario  (tasa Efectividad)  1 día
+    - Descarte:  Usuario → Potencial  después de  TiempoDescarte  [Month]
+    - (dentro de Usuario)  sendToRandom("Compra")  a tasa TasaContacto  [1/día]
+    - BocaaBoca:  Potencial → Usuario  con mensaje "Compra" y  randomTrue(procentajeAcepta)
+  [LOOKUP]     No
+  [ESPECIAL]  sendToRandom; randomTrue; mensaje; timeout; mix Month/Day en unidades
+               (practicar coherencia temporal al interpretar)
+
+--------------------------------------------------------------------------------
+B.3  TP3/.../Ejercicio 2 publicidad  AVANZADO tp4.alp
+--------------------------------------------------------------------------------
+  Tema:        Mismo esquema base + parámetros en Main y compra con demora
+               triangular.
+  Población:  5000
+  Parámetros Main (adimensionales en .alp):
+    TiempoMaxEspera  = 7
+    TiempoMaxEntrega = 25  (rango de slider 5-25; slider enlazado a este par)
+  Otras variables/sliders: TiempoEspera, TiempoEntrega (hasta min/max/valor vía
+    getters en textos; ver interfaz)
+  [ESPECIAL]  CompraEfectica u homónimo:  timeout  triangular(1, main.TiempoMaxEntrega, 2)  [Day]
+               (distribución triangular: practicar tiempos inciertos)
+  Gráficos:    Cuenta de  Usuario, UsuarioPotencial, DeseoDeCompra, etc.
+  [LOOKUP]     No (triangular no es lookup de tabla, es función de distribución)
+
+--------------------------------------------------------------------------------
+B.4  TP3/TP3EJ2Estres/TP3EJ2Estres/TP3EJ2Estres.alp
+--------------------------------------------------------------------------------
+  Tema:        Estrés laboral: 3 estados, transiciones a **tasa** 1/día.
+  Población:  300  [Trabajador]
+  Parámetros (según unidades en agente; tasas de transición tipo exponential rate):
+    BurnOut               = 0.059  [1/Day]   [PER_DAY]  (Sin estrés → con estrés)
+    PoliticaRecuperacion  = 0.1   [1/Day]    (doble/ editor; tasa  estrés → recuperación)
+    RecuperacionCompleta  = 0.05  [1/Day]  (recuperación → sano otra vez)
+  Estados:  PersonaSinEstres → PersonaConEstres → PersonasEnRecuperacion → (ciclo) PersonaSinEstres
+  Estadísticos: conteo por estado (trabajadores con/estres, en recuperación, etc.)
+  [LOOKUP]     No
+  [ESPECIAL]  Cadena de 3 transiciones a tasa; modelo tipo CTMC a tasas
+               fijas; unidad de modelo  Day
+
+================================================================================
+ARCHIVOS DUPLICADOS (.2mdl)
+================================================================================
+  En varias carpetas hay  *.2mdl  con el mismo base name que  *.mdl
+  (probable copia/backup o segunda vista). Contenido suele alinearse con
+  el  .mdl  principal; comparar con diff si dudan.
+
+================================================================================
+LISTA CERRADA — FUNCIONES / CONCEPTOS POR TIPO
+================================================================================
+
+  LOOKUP / tablas:        Punto 5 (FAMU), Punto 7 (mortalidad por densidad)
+  PULSE / impulsos:       Punto 6
+  ALEATORIO:              Punto 7 (RANDOM_UNIFORM);  AnyLogic  (randomTrue, triangular)
+  Lógica if / módulo:     Punto 7 (IF THEN ELSE, MODULO)
+  MIN, división cota:     Punto 7 (MIN, límite de extracción)
+  INTEG:                  Puntos 2, 3, 4 (comportamiento), 5, 6, 7
+  Agentes (ABS):         TP3 Ej. 0, 2 (básico/avan.), estrés
+  Tiempos mixtos (Mes/Día):  AnyLogic  Ej. 2 (cuidar conversión o interpretar)
+
+Fin del documento.
+
+================================================================================
