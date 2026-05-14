@@ -1,0 +1,65 @@
+
+                                      ARENA Simulation Results
+                      paula.bomprezzi@alumnos.frm.utn.edu.ar - License: STUDENT
+
+                                  Summary for Replication 1 of 1
+
+Project: Unnamed Project                                             Run execution date : 5/12/2026
+Analyst: paula.bomprezzi@alumnos.frm.utn.edu.ar                      Model revision date: 5/12/2026
+
+Replication ended at time      : 5.0 Hours 
+Base Time Units: Hours
+
+                                           TALLY VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Observations
+___________________________________________________________________________________________________
+
+grupo.VATime                                .11247     (Insuf)    .02706     .32700        198    
+grupo.NVATime                               .00000     (Insuf)    .00000     .00000        198    
+grupo.WaitTime                              .69660     (Insuf)    .00000     1.0677        198    
+grupo.TranTime                              .00000     (Insuf)    .00000     .00000        198    
+grupo.OtherTime                             .00000     (Insuf)    .00000     .00000        198    
+grupo.TotalTime                             .80907     (Insuf)    .04032     1.2345        198    
+Sector Embarque.Queue.WaitingTime           .00560     (Insuf)    .00000     .06801        189    
+Sector facturacion.Queue.WaitingTime        .69993     (Insuf)    .00000     1.0825        202    
+
+                                     DISCRETE-CHANGE VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Final Value
+___________________________________________________________________________________________________
+
+grupo.WIP                                   41.479     (Corr)     .00000     74.000     74.000    
+Maq_Expendedora.NumberBusy                  .80969     (Insuf)    .00000     2.0000     .00000    
+Maq_Expendedora.NumberScheduled             2.0000     (Insuf)    2.0000     2.0000     2.0000    
+Maq_Expendedora.Utilization                 .40485     (Insuf)    .00000     1.0000     .00000    
+Maq_Facturacion.NumberBusy                  3.9566     (Insuf)    .00000     4.0000     4.0000    
+Maq_Facturacion.NumberScheduled             4.0000     (Insuf)    4.0000     4.0000     4.0000    
+Maq_Facturacion.Utilization                 .98917     (Insuf)    .00000     1.0000     1.0000    
+Sector Embarque.Queue.NumberInQueue         .21167     (Insuf)    .00000     6.0000     .00000    
+Sector facturacion.Queue.NumberInQueue      36.501     (Corr)     .00000     70.000     70.000    
+
+                                             COUNTERS
+
+Identifier                                    Count   Limit
+_____________________________________________________________
+
+Grupos con tarjeta embarque                      83  Infinite
+Integrantes con tarjeta de embarque             217  Infinite
+
+                                             OUTPUTS
+
+Identifier                                   Value
+_____________________________________________________________
+
+grupo.NumberIn                              272.00    
+grupo.NumberOut                             198.00    
+Maq_Expendedora.NumberSeized                189.00    
+Maq_Expendedora.ScheduledUtilization        .40485    
+Maq_Facturacion.NumberSeized                202.00    
+Maq_Facturacion.ScheduledUtilization        .98917    
+System.NumberOut                            198.00    
+
+
+Simulation run time: 0.30 minutes.
+Simulation run complete.

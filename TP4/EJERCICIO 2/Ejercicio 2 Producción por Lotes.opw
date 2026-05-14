@@ -1,0 +1,11 @@
+[RESOURCES]
+Torno
+Taladro
+[VARIABLES]
+Llegada Lote B.NumberOut
+Llegada Lote A.NumberOut
+Sector Taladro.NumberIn
+Sector Taladro.NumberOut
+Sector Torno.NumberOut
+Sector Torno.NumberIn
+Salida.NumberOut

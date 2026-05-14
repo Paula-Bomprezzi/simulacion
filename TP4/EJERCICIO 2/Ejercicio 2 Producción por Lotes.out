@@ -1,0 +1,66 @@
+
+                                      ARENA Simulation Results
+                      paula.bomprezzi@alumnos.frm.utn.edu.ar - License: STUDENT
+
+                                  Summary for Replication 1 of 1
+
+Project: Unnamed Project                                             Run execution date : 5/ 7/2026
+Analyst: Cecilia Castellanos                                         Model revision date: 5/ 7/2026
+
+Replication ended at time      : 275.33011 Minutes 
+Base Time Units: Minutes
+
+                                           TALLY VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Observations
+___________________________________________________________________________________________________
+
+Pieza B.VATime                              1.5541     (Insuf)    1.0034     1.9986         80    
+Pieza B.NVATime                             .00000     (Insuf)    .00000     .00000         80    
+Pieza B.WaitTime                            58.360     (Insuf)    .00000     117.50         80    
+Pieza B.TranTime                            .00000     (Insuf)    .00000     .00000         80    
+Pieza B.OtherTime                           .00000     (Insuf)    .00000     .00000         80    
+Pieza B.TotalTime                           59.914     (Insuf)    1.9424     119.16         80    
+Pieza A.VATime                              5.5167     (Insuf)    5.0031     5.9941         60    
+Pieza A.NVATime                             .00000     (Insuf)    .00000     .00000         60    
+Pieza A.WaitTime                            111.74     (Insuf)    34.768     129.50         60    
+Pieza A.TranTime                            .00000     (Insuf)    .00000     .00000         60    
+Pieza A.OtherTime                           .00000     (Insuf)    .00000     .00000         60    
+Pieza A.TotalTime                           117.25     (Insuf)    40.061     135.43         60    
+Sector Taladro.Queue.WaitingTime            11.500     (Insuf)    .00000     23.000         60    
+Sector Torno.Queue.WaitingTime              76.309     (Insuf)    .00000     117.50        140    
+
+                                     DISCRETE-CHANGE VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Final Value
+___________________________________________________________________________________________________
+
+Pieza B.WIP                                 17.408     (Insuf)    .00000     70.000     .00000    
+Pieza A.WIP                                 25.553     (Insuf)    .00000     49.000     .00000    
+Torno.NumberBusy                            1.0000     (Insuf)    .00000     1.0000     .00000    
+Torno.NumberScheduled                       1.0000     (Insuf)    1.0000     1.0000     1.0000    
+Torno.Utilization                           1.0000     (Insuf)    .00000     1.0000     .00000    
+Taladro.NumberBusy                          .65376     (Insuf)    .00000     1.0000     .00000    
+Taladro.NumberScheduled                     1.0000     (Insuf)    1.0000     1.0000     1.0000    
+Taladro.Utilization                         .65376     (Insuf)    .00000     1.0000     .00000    
+Sector Taladro.Queue.NumberInQueue          2.5060     (Insuf)    .00000     8.0000     .00000    
+Sector Torno.Queue.NumberInQueue            38.802     (Insuf)    .00000     74.000     .00000    
+
+                                             OUTPUTS
+
+Identifier                                   Value
+_____________________________________________________________
+
+Pieza B.NumberIn                            80.000    
+Pieza B.NumberOut                           80.000    
+Pieza A.NumberIn                            60.000    
+Pieza A.NumberOut                           60.000    
+Torno.NumberSeized                          140.00    
+Torno.ScheduledUtilization                  1.0000    
+Taladro.NumberSeized                        60.000    
+Taladro.ScheduledUtilization                .65376    
+System.NumberOut                            140.00    
+
+
+Simulation run time: 0.08 minutes.
+Simulation run complete.

@@ -1,0 +1,67 @@
+
+                                      ARENA Simulation Results
+                      paula.bomprezzi@alumnos.frm.utn.edu.ar - License: STUDENT
+
+                                  Summary for Replication 1 of 1
+
+Project: Unnamed Project                                             Run execution date : 5/14/2026
+Analyst: paula.bomprezzi@alumnos.frm.utn.edu.ar                      Model revision date: 5/14/2026
+
+Replication ended at time      : 800.0 Minutes 
+Base Time Units: Minutes
+
+                                           TALLY VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Observations
+___________________________________________________________________________________________________
+
+Remera.VATime                               66.960     (Insuf)    42.841     142.07         54    
+Remera.NVATime                              .00000     (Insuf)    .00000     .00000         54    
+Remera.WaitTime                             12.025     (Insuf)    .00000     52.208         54    
+Remera.TranTime                             .00000     (Insuf)    .00000     .00000         54    
+Remera.OtherTime                            .00000     (Insuf)    .00000     .00000         54    
+Remera.TotalTime                            78.985     (Insuf)    46.835     156.60         54    
+Saco.VATime                                 74.936     (Insuf)    53.787     160.06         28    
+Saco.NVATime                                .00000     (Insuf)    .00000     .00000         28    
+Saco.WaitTime                               25.295     (Insuf)    .00000     55.509         28    
+Saco.TranTime                               .00000     (Insuf)    .00000     .00000         28    
+Saco.OtherTime                              .00000     (Insuf)    .00000     .00000         28    
+Saco.TotalTime                              100.23     (Insuf)    60.790     181.51         28    
+Sector Costura.Queue.WaitingTime            14.825     (Insuf)    .00000     55.509         96    
+
+                                     DISCRETE-CHANGE VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Final Value
+___________________________________________________________________________________________________
+
+Remera.WIP                                  5.6199     (Insuf)    .00000     10.000     6.0000    
+Saco.WIP                                    3.7134     (Insuf)    .00000     7.0000     5.0000    
+Máquina de coser.NumberBusy                 7.5506     (Insuf)    .00000     8.0000     8.0000    
+Máquina de coser.NumberScheduled            8.0000     (Insuf)    8.0000     8.0000     8.0000    
+Máquina de coser.Utilization                .94383     (Insuf)    .00000     1.0000     1.0000    
+Sector Costura.Queue.NumberInQueue          1.7827     (Insuf)    .00000     7.0000     3.0000    
+
+                                             COUNTERS
+
+Identifier                                    Count   Limit
+_____________________________________________________________
+
+CantidadSacos                                     2  Infinite
+CantidadRemeras                                   4  Infinite
+
+                                             OUTPUTS
+
+Identifier                                   Value
+_____________________________________________________________
+
+Remera.NumberIn                             60.000    
+Remera.NumberOut                            54.000    
+Saco.NumberIn                               33.000    
+Saco.NumberOut                              28.000    
+Máquina de coser.NumberSeized               96.000    
+Máquina de coser.ScheduledUtilization       .94383    
+System.NumberOut                            82.000    
+
+
+Simulation run time: 0.13 minutes.
+Simulation run complete.

@@ -1,0 +1,73 @@
+SIMAN Run Controller.
+
+61.353141 Minutes>
+                                      ARENA Simulation Results
+                      paula.bomprezzi@alumnos.frm.utn.edu.ar - License: STUDENT
+
+                                  Summary for Replication 1 of 1
+
+Project: Unnamed Project                                             Run execution date : 5/14/2026
+Analyst: paula.bomprezzi@alumnos.frm.utn.edu.ar                      Model revision date: 5/14/2026
+
+Replication ended at time      : 922.13597 Minutes 
+Base Time Units: Minutes
+
+                                           TALLY VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Observations
+___________________________________________________________________________________________________
+
+Entity 1.VATime                             20.128     (Insuf)    4.9279     92.884        180    
+Entity 1.NVATime                            .00000     (Insuf)    .00000     .00000        180    
+Entity 1.WaitTime                           .27666     (Insuf)    .00000     4.9483        180    
+Entity 1.TranTime                           .00000     (Insuf)    .00000     .00000        180    
+Entity 1.OtherTime                          .00000     (Insuf)    .00000     .00000        180    
+Entity 1.TotalTime                          20.404     (Insuf)    5.2391     92.884        180    
+Resolución prioitaria.Queue.WaitingTime     .00000     (Insuf)    .00000     .00000         50    
+Resolución Estándar.Queue.WaitingTime       .38307     (Insuf)    .00000     4.9483        130    
+Atender llamada.Queue.WaitingTime           .00000     (Insuf)    .00000     .00000        180    
+
+                                     DISCRETE-CHANGE VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Final Value
+___________________________________________________________________________________________________
+
+Entity 1.WIP                                3.9830     (Corr)     .00000     7.0000     .00000    
+Técnico Estandar.NumberBusy                 .85051     (Insuf)    .00000     2.0000     .00000    
+Técnico Estandar.NumberScheduled            2.0000     (Insuf)    2.0000     2.0000     2.0000    
+Técnico Estandar.Utilization                .42526     (Insuf)    .00000     1.0000     .00000    
+Técnico Especialista.NumberBusy             .50214     (Insuf)    .00000     3.0000     .00000    
+Técnico Especialista.NumberScheduled        4.0000     (Insuf)    4.0000     4.0000     4.0000    
+Técnico Especialista.Utilization            .12554     (Insuf)    .00000     .75000     .00000    
+Operador.NumberBusy                         2.5763     (Corr)     .00000     6.0000     .00000    
+Operador.NumberScheduled                    7.0000     (Insuf)    7.0000     7.0000     7.0000    
+Operador.Utilization                        .36805     (Corr)     .00000     .85714     .00000    
+Resolución prioitaria.Queue.NumberInQueue   .00000     (Insuf)    .00000     .00000     .00000    
+Resolución Estándar.Queue.NumberInQueue     .05400     (Insuf)    .00000     2.0000     .00000    
+Atender llamada.Queue.NumberInQueue         .00000     (Insuf)    .00000     .00000     .00000    
+
+                                             COUNTERS
+
+Identifier                                    Count   Limit
+_____________________________________________________________
+
+CantGarantiaCritica                              11  Infinite
+
+                                             OUTPUTS
+
+Identifier                                   Value
+_____________________________________________________________
+
+Entity 1.NumberIn                           180.00    
+Entity 1.NumberOut                          180.00    
+Técnico Estandar.NumberSeized               130.00    
+Técnico Estandar.ScheduledUtilization       .42526    
+Técnico Especialista.NumberSeized           50.000    
+Técnico Especialista.ScheduledUtilization   .12554    
+Operador.NumberSeized                       180.00    
+Operador.ScheduledUtilization               .36805    
+System.NumberOut                            180.00    
+
+
+Simulation run time: 0.02 minutes.
+Simulation run complete.

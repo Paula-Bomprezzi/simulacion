@@ -1,0 +1,17 @@
+[RESOURCES]
+Técnico Estandar
+Técnico Especialista
+Operador
+[VARIABLES]
+Atender llamada.NumberIn
+Es garantía?.NumberOut True
+Atender llamada.NumberOut
+Llamada.NumberOut
+Es crítico?.NumberOut False
+Es crítico?.NumberOut True
+Dispose 1.NumberOut
+Resolución Estándar.NumberOut
+Es garantía?.NumberOut False
+Resolución Estándar.NumberIn
+Resolución prioitaria.NumberIn
+Resolución prioitaria.NumberOut

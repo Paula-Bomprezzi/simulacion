@@ -1,0 +1,12 @@
+[RESOURCES]
+EmpleadoAjuste
+Inspector
+[VARIABLES]
+inspeccion.NumberIn
+Ajuste.NumberOut
+Ajuste.NumberIn
+Fallo?.NumberOut False
+llegadadecontroles.NumberOut
+inspeccion.NumberOut
+Salida.NumberOut
+Fallo?.NumberOut True

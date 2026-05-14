@@ -1,0 +1,14 @@
+[RESOURCES]
+Máquina de coser
+[VARIABLES]
+Prenda compleja.NumberOut
+Saco Fallado?.NumberOut True
+Remera fallada?.NumberOut True
+Remera fallada?.NumberOut False
+Es remera?.NumberOut False
+Es remera?.NumberOut True
+Dispose 1.NumberOut
+Sector Costura.NumberOut
+Sector Costura.NumberIn
+Saco Fallado?.NumberOut False
+Prenda Simple.NumberOut

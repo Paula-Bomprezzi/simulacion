@@ -1,0 +1,15 @@
+[RESOURCES]
+Maq_Expendedora
+Maq_Facturacion
+[VARIABLES]
+Sector Embarque.NumberIn
+Sector facturacion.NumberOut
+Llegada.NumberOut
+Integrantes
+Sector Embarque.NumberOut
+Sector facturacion.NumberIn
+Dispose 1.NumberOut
+Hay 20 grupos en espera?.NumberOut True
+Tiene tarjeta de embarque?.NumberOut True
+Tiene tarjeta de embarque?.NumberOut False
+Hay 20 grupos en espera?.NumberOut False

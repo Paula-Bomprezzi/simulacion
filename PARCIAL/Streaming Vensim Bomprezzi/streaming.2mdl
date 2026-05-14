@@ -1,0 +1,147 @@
+{UTF-8}
+Cancelaciones  = A FUNCTION OF( Suscriptores Activos,Tasa de Cancelacion)
+	~	
+	~		|
+
+Degradación operativa  = A FUNCTION OF( Insfraestructura de Procesamiento,Índice de Degradacion\
+		,"Tasa/Fraccion de Uso")
+	~	
+	~		|
+
+Expansion tecnologica  = A FUNCTION OF( Insfraestructura de Procesamiento,"Tasa/Fracción de expansion tecnológica"\
+		)
+	~	
+	~		|
+
+Insfraestructura de Procesamiento  = A FUNCTION OF( Degradación operativa,Expansion tecnologica\
+		)
+	~	
+	~		|
+
+Índice de Degradacion  = A FUNCTION OF( Time)
+	~	
+	~		|
+
+Nuevas Suscripciones  = A FUNCTION OF( Insfraestructura de Procesamiento,Suscriptores Potenciales\
+		,Tasa de Suscripcion)
+	~	
+	~		|
+
+Suscriptores Activos  = A FUNCTION OF( Cancelaciones,Nuevas Suscripciones)
+	~	
+	~		|
+
+Suscriptores Potenciales  = A FUNCTION OF( )
+	~	
+	~		|
+
+Tasa de Cancelacion  = A FUNCTION OF( )
+	~	
+	~		|
+
+Tasa de Suscripcion  = A FUNCTION OF( )
+	~	
+	~		|
+
+"Tasa/Fraccion de Uso"  = A FUNCTION OF( Time)
+	~	
+	~		|
+
+"Tasa/Fracción de expansion tecnológica"  = A FUNCTION OF( )
+	~	
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 100
+	~	Month
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Month
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	Month [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Month [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$-1--1--1,0,|12||-1--1--1|-1--1--1|-1--1--1|-1--1--1|-1--1--1|96,96,100,2
+10,1,Suscriptores Activos,913,132,48,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,2,Insfraestructura de Procesamiento,539,209,75,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,3,Expansion tecnologica,286,303,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,4,3,2,1,0,43,0,0,192,0,-1--1--1,,1|(355,264)|
+10,5,Degradación operativa,278,159,49,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,6,5,2,1,0,45,0,0,192,0,-1--1--1,,1|(379,190)|
+10,7,"Tasa/Fracción de expansion tecnológica",106,382,77,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,8,7,3,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,9,2,5,1,0,43,0,0,192,0,-1--1--1,,1|(404,142)|
+10,10,"Tasa/Fraccion de Uso",167,75,63,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,11,10,5,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+10,12,Índice de Degradacion,108,199,49,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,13,12,5,0,0,43,0,0,192,0,-1--1--1,,1|(0,0)|
+1,14,15,12,1,0,43,0,0,192,0,-1--1--1,,1|(31,182)|
+10,15,Time,9,122,31,16,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,16,15,10,1,0,43,0,0,192,0,-1--1--1,,1|(40,83)|
+10,17,Nuevas Suscripciones,721,241,53,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,18,17,1,1,0,43,0,0,192,0,-1--1--1,,1|(767,186)|
+10,19,Cancelaciones,1001,231,54,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,20,19,1,1,0,45,0,0,192,0,-1--1--1,,1|(944,193)|
+10,21,Tasa de Suscripcion,541,306,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,22,Suscriptores Potenciales,622,373,48,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,23,2,17,1,0,43,0,0,192,0,-1--1--1,,1|(649,201)|
+1,24,22,17,1,0,43,0,0,192,0,-1--1--1,,1|(683,321)|
+1,25,21,17,1,0,43,0,0,192,0,-1--1--1,,1|(644,292)|
+10,26,Tasa de Cancelacion,1191,242,47,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,27,26,19,1,0,43,0,0,192,0,-1--1--1,,1|(1087,253)|
+12,28,1,406,170,22,14,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,29,1,19,1,0,43,0,0,192,0,-1--1--1,,1|(1011,185)|
+12,30,1,970,176,14,10,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,31,2,3,1,0,43,0,0,192,0,-1--1--1,,1|(401,293)|
+12,32,2,407,269,14,14,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+///---\\\
+:L<%^E!@
+5:Expansion tecnologica
+19:100,0
+24:0
+25:0
+26:0
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Vensim Sans|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

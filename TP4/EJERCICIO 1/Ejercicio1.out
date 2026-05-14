@@ -1,0 +1,57 @@
+
+                                      ARENA Simulation Results
+                      paula.bomprezzi@alumnos.frm.utn.edu.ar - License: STUDENT
+
+                                  Summary for Replication 1 of 1
+
+Project: Unnamed Project                                             Run execution date : 5/ 7/2026
+Analyst: Flavia                                                      Model revision date: 5/ 7/2026
+
+Replication ended at time      : 1000.0 Minutes 
+Base Time Units: Minutes
+
+                                           TALLY VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Observations
+___________________________________________________________________________________________________
+
+Controles.VATime                            12.042     (Insuf)    6.0805     91.493         96    
+Controles.NVATime                           .00000     (Insuf)    .00000     .00000         96    
+Controles.WaitTime                          222.11     (Insuf)    3.4855     593.65         96    
+Controles.TranTime                          .00000     (Insuf)    .00000     .00000         96    
+Controles.OtherTime                         .00000     (Insuf)    .00000     .00000         96    
+Controles.TotalTime                         234.16     (Insuf)    10.189     631.49         96    
+Ajuste.Queue.WaitingTime                    2.1261     (Insuf)    .00000     29.765         14    
+inspeccion.Queue.WaitingTime                214.91     (Insuf)    .00000     422.30        111    
+
+                                     DISCRETE-CHANGE VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Final Value
+___________________________________________________________________________________________________
+
+Controles.WIP                               42.736     (Insuf)    .00000     83.000     83.000    
+EmpleadoAjuste.NumberBusy                   .40124     (Insuf)    .00000     1.0000     1.0000    
+EmpleadoAjuste.NumberScheduled              1.0000     (Insuf)    1.0000     1.0000     1.0000    
+EmpleadoAjuste.Utilization                  .40124     (Insuf)    .00000     1.0000     1.0000    
+Inspector.NumberBusy                        1.0000     (Insuf)    .00000     1.0000     1.0000    
+Inspector.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000    
+Inspector.Utilization                       1.0000     (Insuf)    .00000     1.0000     1.0000    
+Ajuste.Queue.NumberInQueue                  .02977     (Insuf)    .00000     1.0000     .00000    
+inspeccion.Queue.NumberInQueue              41.305     (Insuf)    .00000     81.000     81.000    
+
+                                             OUTPUTS
+
+Identifier                                   Value
+_____________________________________________________________
+
+Controles.NumberIn                          179.00    
+Controles.NumberOut                         96.000    
+EmpleadoAjuste.NumberSeized                 14.000    
+EmpleadoAjuste.ScheduledUtilization         .40124    
+Inspector.NumberSeized                      111.00    
+Inspector.ScheduledUtilization              1.0000    
+System.NumberOut                            96.000    
+
+
+Simulation run time: 0.02 minutes.
+Simulation run complete.
