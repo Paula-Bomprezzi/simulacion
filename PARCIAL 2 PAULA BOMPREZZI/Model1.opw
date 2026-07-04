@@ -1,0 +1,17 @@
+[RESOURCES]
+OperadorPrioridad
+OperadorGeneral2
+OperadorGeneral
+[VARIABLES]
+Menores de edad.NumberOut
+Público General.NumberOut
+Acceso General 1.NumberOut
+Acceso Especial.NumberIn
+Dispose 4.NumberOut
+Acceso General 1.NumberIn
+Dispose 5.NumberOut
+Mov Red.NumberOut
+Dispose 3.NumberOut
+Acceso General 2.NumberIn
+Acceso General 2.NumberOut
+Acceso Especial.NumberOut

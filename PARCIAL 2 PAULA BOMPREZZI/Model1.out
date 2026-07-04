@@ -1,0 +1,110 @@
+SIMAN Run Controller.
+
+61.667705 Minutes>
+----------------------------------------------------------------------
+19114:CCREAT
+A runtime error was detected at time 320.16948 at the following block:
+
+ *   23 120$            CREATE,1,MinutesToBaseTime(0.0),General:
+                            MinutesToBaseTime(EXPO(1)):
+                            NEXT(121$);
+
+Maximum of 150 entities exceeded.
+Possible causes:
+- A logic problem in your model is creating too many entities or not
+  disposing them. The run controller may be helpful in finding the problem.
+- You are in demo mode and have exceeded the entity limit. The commercial
+  version is required to run large models.
+- You have set an entity limit on the DISCRETE element that is too small.
+  Remove the limit or set it to a larger number.
+- You have exceeded the standard array s 
+pace for models. Use the Array Sizes
+  page in the Run/Setup dialog to increase the RSET space allocated and
+  recheck your model.
+----------------------------------------------------------------------
+
+
+SIMAN Run Controller.
+
+320.16948 Minutes>
+                                      ARENA Simulation Results
+                      paula.bomprezzi@alumnos.frm.utn.edu.ar - License: STUDENT
+
+                                  Summary for Replication 1 of 1
+
+Project: Unnamed Project                                             Run execution date : 6/11/2026
+Analyst: paula.bomprezzi@alumnos.frm.utn.edu.ar                      Model revision date: 6/11/2026
+
+Replication ended at time      : 320.16948 Minutes 
+Base Time Units: Minutes
+
+                                           TALLY VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Observations
+___________________________________________________________________________________________________
+
+MovilidadReducida.VATime                    3.6228     (Insuf)    2.1945     5.3748          6    
+MovilidadReducida.NVATime                   .00000     (Insuf)    .00000     .00000          6    
+MovilidadReducida.WaitTime                  .00000     (Insuf)    .00000     .00000          6    
+MovilidadReducida.TranTime                  .00000     (Insuf)    .00000     .00000          6    
+MovilidadReducida.OtherTime                 .00000     (Insuf)    .00000     .00000          6    
+MovilidadReducida.TotalTime                 3.6228     (Insuf)    2.1945     5.3748          6    
+MenoresDeEdad.VATime                        2.9978     (Insuf)    1.0917     5.9589         17    
+MenoresDeEdad.NVATime                       .00000     (Insuf)    .00000     .00000         17    
+MenoresDeEdad.WaitTime                      .34097     (Insuf)    .00000     3.4830         17    
+MenoresDeEdad.TranTime                      .00000     (Insuf)    .00000     .00000         17    
+MenoresDeEdad.OtherTime                     .00000     (Insuf)    .00000     .00000         17    
+MenoresDeEdad.TotalTime                     3.3388     (Insuf)    1.0917     8.6947         17    
+General.VATime                              1.9986     (Insuf)    1.0201     2.9255        159    
+General.NVATime                             .00000     (Insuf)    .00000     .00000        159    
+General.WaitTime                            72.038     (Insuf)    .00000     139.57        159    
+General.TranTime                            .00000     (Insuf)    .00000     .00000        159    
+General.OtherTime                           .00000     (Insuf)    .00000     .00000        159    
+General.TotalTime                           74.037     (Insuf)    2.0939     141.83        159    
+Acceso General 2.Queue.WaitingTime          72.475     (Insuf)    .00000     141.82        160    
+Acceso Especial.Queue.WaitingTime           .00000     (Insuf)    .00000     .00000          6    
+Acceso General 1.Queue.WaitingTime          .34097     (Insuf)    .00000     3.4830         17    
+
+                                     DISCRETE-CHANGE VARIABLES
+
+Identifier                                  Average   Half Width  Minimum    Maximum   Final Value
+___________________________________________________________________________________________________
+
+MovilidadReducida.WIP                       .06789     (Insuf)    .00000     1.0000     .00000    
+MenoresDeEdad.WIP                           .17728     (Insuf)    .00000     2.0000     .00000    
+General.WIP                                 69.695     (Corr)     .00000     146.00     146.00    
+OperadorPrioridad.NumberBusy                .06789     (Insuf)    .00000     1.0000     .00000    
+OperadorPrioridad.NumberScheduled           1.0000     (Insuf)    1.0000     1.0000     1.0000    
+OperadorPrioridad.Utilization               .06789     (Insuf)    .00000     1.0000     .00000    
+OperadorGeneral2.NumberBusy                 .99762     (Insuf)    .00000     1.0000     1.0000    
+OperadorGeneral2.NumberScheduled            1.0000     (Insuf)    1.0000     1.0000     1.0000    
+OperadorGeneral2.Utilization                .99762     (Insuf)    .00000     1.0000     1.0000    
+OperadorGeneral.NumberBusy                  .15918     (Insuf)    .00000     1.0000     .00000    
+OperadorGeneral.NumberScheduled             1.0000     (Insuf)    1.0000     1.0000     1.0000    
+OperadorGeneral.Utilization                 .15918     (Insuf)    .00000     1.0000     .00000    
+Acceso General 2.Queue.NumberInQueue        68.698     (Corr)     .00000     145.00     145.00    
+Acceso Especial.Queue.NumberInQueue         .00000     (Insuf)    .00000     .00000     .00000    
+Acceso General 1.Queue.NumberInQueue        .01810     (Insuf)    .00000     1.0000     .00000    
+
+                                             OUTPUTS
+
+Identifier                                   Value
+_____________________________________________________________
+
+MovilidadReducida.NumberIn                  6.0000    
+MovilidadReducida.NumberOut                 6.0000    
+MenoresDeEdad.NumberIn                      17.000    
+MenoresDeEdad.NumberOut                     17.000    
+General.NumberIn                            305.00    
+General.NumberOut                           159.00    
+OperadorPrioridad.NumberSeized              6.0000    
+OperadorPrioridad.ScheduledUtilization      .06789    
+OperadorGeneral2.NumberSeized               160.00    
+OperadorGeneral2.ScheduledUtilization       .99762    
+OperadorGeneral.NumberSeized                17.000    
+OperadorGeneral.ScheduledUtilization        .15918    
+System.NumberOut                            182.00    
+
+
+Simulation run time: 0.22 minutes.
+Simulation run completed with 1 error(s) and 0 warning(s).
